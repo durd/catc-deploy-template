@@ -3,6 +3,28 @@
 Deploys a single Day-N template to Cisco Catalyst Center managed devices or
 site scopes, with checks that catch what CC would reject or deploy wrongly.
 
+In CC's UI, **Provision Templates** pushes a Day-N template to devices without
+a full provision. This script does the same kind of deploy through CC's
+template deploy API, from the command line. It adds what helps with many
+devices at once:
+- choosing targets by site, from a file or with filters
+- checks before anything is sent
+- per-device values from JSON
+- staged rollouts
+- write memory afterwards
+
+See [Features](#features) and the sections below.
+
+```bash
+# Show the targets, the values each device gets and the checks; deploy nothing
+./catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  --site "Global/Area/Building" --recursive --param ntp_server=10.0.0.1 --dry-run
+
+# Then deploy: one device first, then 10 at a time, asking between batches
+./catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  --site "Global/Area/Building" --recursive --param ntp_server=10.0.0.1 --batches 1,10
+```
+
 Tested against Catalyst Center 3.2.3. Other releases may return API responses
 the script doesn't expect, so start with `--dry-run` (and `--debug`) there.
 
