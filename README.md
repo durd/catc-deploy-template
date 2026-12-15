@@ -590,4 +590,8 @@ does.
 
 ## License
 
-No explicit license has been set for this repository.
+MIT, see [LICENSE](LICENSE). The same notice is at the top of
+`catc_deploy_template.py`, so a copy of the script carries it on its own. Keep
+it there when you copy or change the script.
+
+Improvements are welcome as a pull request.
