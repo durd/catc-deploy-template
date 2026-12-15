@@ -16,44 +16,44 @@ Needs Python 3.12+ and `requests`. Tested against Catalyst Center 3.2.3.
 
 Examples:
   # Two devices, by IP or hostname
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --device 10.1.1.10 --device sw02 --param ntp_server=10.0.0.1
 
   # Devices listed in a file, e.g. from: grep -rlPz --exclude-dir=.git '...' . > devices.txt
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --device-file devices.txt --dry-run
 
   # Devices assigned directly to a building, switches only
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area/Building" --family switch
 
   # Only access switches under an area
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area" --recursive --family switch --role access
 
   # Only the C9300 and C9500 switches in a file
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --device-file devices.txt --include-platform C9300 --include-platform C9500
 
   # A floor, but not its 2960S switches or two named devices
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area/Building/Floor 1" --exclude-platform 2960S \
       --exclude-device sw07 --exclude-device 10.1.1.99
 
   # Staged rollout: 1 device, then 2, then 4 at a time, asking between batches
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area/Building" --batches 1,2,4
 
   # Everything under an area, including buildings/floors below it
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area" --recursive --dry-run
 
   # Render the config CC would push to sw01 into preview-sw01...-v<version>.txt
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area/Building" --preview sw01 --dry-run
 
   # Same, and also print the JSON request that would be sent to CC
-  cc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
+  catc_deploy_template.py --host cc.example.com --template "Fix-NTP" \
       --site "Global/Area" --recursive --dry-run --debug
 
 Per-device params (--params-file), keyed by hostname or management IP:
