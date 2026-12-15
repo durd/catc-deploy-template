@@ -1338,6 +1338,10 @@ def main():
         print(f"\nSkipped, not {word} on {len(skipped)} device(s):")
         print_table([[d.get("hostname"), d.get("managementIpAddress")] for d in skipped],
                     ["Hostname", "Management IP"])
+    if missed or skipped:
+        # Non-zero, so cron or a wrapper script notices a partial run
+        sys.exit(f"Not {word} on {len(missed) + len(skipped)} of {len(ordered)} device(s), "
+                 "listed above")
 
 
 def stop(rest, why, word="deployed"):

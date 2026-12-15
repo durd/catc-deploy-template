@@ -532,10 +532,16 @@ included. Keep that in mind before you paste the output anywhere.
 
 ### Exit status
 
-The script exits with 2 for a bad option, and with 1 when it stops: on an
-error, a failed check, `Aborted`, or a batched run that stopped early.
-Otherwise it exits with 0, also when CC didn't deploy to some devices in the
-last or only batch. Check the `Not deployed` list in the output.
+The script exits with 0 only when every target was reached: deployed (and
+saved, unless `--no-save`), or already on this template version. It exits with 2 for a bad option,
+and with 1 otherwise:
+
+- an error or a failed check, or `Aborted` at the prompt
+- a batched run that stopped early, or had a batch skipped with `s`
+- CC didn't deploy to some devices. They're listed under `Not deployed`, and the
+  last line says how many, e.g. `Not deployed on 2 of 40 device(s), listed above`.
+
+A dry run exits with 0 when the checks pass.
 
 ## Troubleshooting
 
