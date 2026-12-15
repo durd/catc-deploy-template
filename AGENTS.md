@@ -22,6 +22,8 @@ for users. Keep it in sync when flags or behavior change.
   `venv/bin/python`.
 - **One file.** Don't split the script into several files. Operators copy it
   around on its own.
+- **License header.** The script starts with the MIT notice from `LICENSE`, as
+  copies travel without the repo. Keep it, and keep the two in sync.
 - **Credentials** come from `CC_USER`/`CC_PASS` with an interactive prompt as
   fallback. Never hard-code them, log them, or add them to examples.
 
